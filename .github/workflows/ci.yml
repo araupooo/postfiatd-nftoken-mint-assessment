@@ -1,0 +1,36 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show environment
+        run: |
+          python3 --version
+          uname -a
+      - name: Verify committed manifest before regeneration
+        run: sha256sum -c evidence/SHA256SUMS
+      - name: Run harness
+        run: bash run_all.sh
+      - name: Show evidence
+        run: |
+          cat evidence/harness.log
+          cat evidence/SHA256SUMS
+  tamper-abort:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tamper with committed file and expect abort before regeneration
+        run: |
+          cp report.md report.md.bak
+          echo tamper >> report.md
+          if sha256sum -c evidence/SHA256SUMS; then
+            echo "ERROR: tamper not detected"
+            exit 1
+          else
+            echo "ABORT before regeneration: manifest verification failed as expected"
+          fi
+          mv report.md.bak report.md
+          sha256sum -c evidence/SHA256SUMS
+          echo "manifest restored and verified OK"
