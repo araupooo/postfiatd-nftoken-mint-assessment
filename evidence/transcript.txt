@@ -1,0 +1,81 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/nftmint.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/nftmint.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=features-offer-on result=True expected=True status=PASS
+case=features-offer-off-with-fields result=False expected=False status=PASS
+case=features-offer-off-no-fields result=True expected=True status=PASS
+case=mask-post-fix result=tfNFTokenMintMask expected=tfNFTokenMintMask status=PASS
+case=mask-post-fix-dynamic result=tfNFTokenMintMaskWithMutable expected=tfNFTokenMintMaskWithMutable status=PASS
+case=mask-pre-fix result=tfNFTokenMintOldMask expected=tfNFTokenMintOldMask status=PASS
+case=mask-pre-fix-dynamic result=tfNFTokenMintOldMaskWithMutable expected=tfNFTokenMintOldMaskWithMutable status=PASS
+case=preflight-valid result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preflight-fee-at-max result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preflight-fee-over-max result=temBAD_NFTOKEN_TRANSFER_FEE expected=temBAD_NFTOKEN_TRANSFER_FEE status=PASS
+case=preflight-fee-nontransferable result=temMALFORMED expected=temMALFORMED status=PASS
+case=preflight-fee-zero-nontransferable result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preflight-issuer-eq-account result=temMALFORMED expected=temMALFORMED status=PASS
+case=preflight-issuer-other-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preflight-uri-empty result=temMALFORMED expected=temMALFORMED status=PASS
+case=preflight-uri-256-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preflight-uri-257 result=temMALFORMED expected=temMALFORMED status=PASS
+case=preflight-offer-no-amount result=temMALFORMED expected=temMALFORMED status=PASS
+case=preflight-offer-with-amount result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preclaim-self-mint result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preclaim-authorized-minter result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preclaim-no-issuer result=tecNO_ISSUER expected=tecNO_ISSUER status=PASS
+case=preclaim-unauthorized-minter result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=preclaim-no-minter-set result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=preclaim-offer-expired result=tecEXPIRED expected=tecEXPIRED status=PASS
+case=preclaim-offer-live result=tesSUCCESS expected=tesSUCCESS status=PASS
+token_id_model=000803e8000102030405060708090a0b0c0d0e0f101112130000002a00000007
+case=token-id-length-hex result=64 expected=64 status=PASS
+case=token-id-deterministic result=000803e8000102030405060708090a0b0c0d0e0f101112130000002a00000007 expected=000803e8000102030405060708090a0b0c0d0e0f101112130000002a00000007 status=PASS
+case=token-id-seq-changes-id result=True expected=True status=PASS
+case=token-id-fee-changes-id result=True expected=True status=PASS
+case=seq-pre-fix-first result=0 expected=0 status=PASS
+case=seq-pre-fix-overflow result=tecMAX_SEQUENCE_REACHED expected=tecMAX_SEQUENCE_REACHED status=PASS
+case=seq-remint-self-first result=99 expected=99 status=PASS
+case=seq-remint-minter-first result=100 expected=100 status=PASS
+case=seq-remint-ticket-first result=100 expected=100 status=PASS
+case=seq-remint-tenth result=108 expected=108 status=PASS
+case=seq-remint-overflow result=tecMAX_SEQUENCE_REACHED expected=tecMAX_SEQUENCE_REACHED status=PASS
+case=reserve-new-page-short result=tecINSUFFICIENT_RESERVE expected=tecINSUFFICIENT_RESERVE status=PASS
+case=reserve-new-page-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=reserve-same-page-no-check result=tesSUCCESS expected=tesSUCCESS status=PASS
+manifest_entries=5
+case=shrunk-manifest missing=['report.md'] entries=4 result=ABORT before-regeneration
+case=shrunk-manifest result=True expected=True status=PASS
+case=manifest-tamper recorded=64e26f8156d63cc9141f9ddb554729b66ebca097cf548643c2878ba91ad86ff4 actual=386a9d7f1fec02d254e5dea249c0dd2394ebec4e3284297542da8eadad21d8ea result=ABORT before-regeneration
+case=manifest-tamper result=True expected=True status=PASS
+cases=42 passed=42
+harness=PASS
+report.md: OK
+README.md: OK
+harness/nftmint.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
+$ tamper-abort check (same commands as CI tamper-abort job)
+report.md: FAILED
+README.md: OK
+harness/nftmint.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+ABORT before regeneration: manifest verification failed as expected
+report.md: OK
+README.md: OK
+harness/nftmint.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+manifest restored and verified OK
